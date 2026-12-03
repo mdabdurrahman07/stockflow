@@ -1,0 +1,22 @@
+/* Design tokens. Dark mode (bonus) only needs to override these. */
+:root {
+  --bg: #f2f4f3;
+  --surface: #ffffff;
+  --ink: #1b2430;
+  --ink-soft: #5b6672;
+  --line: #d6dcd9;
+  --accent: #1f5fbf;
+  --accent-soft: #e6eefb;
+  --tape: #f2b705;          /* warehouse-tape yellow: active marker only */
+  --ok: #2e7d4f;
+  --warn: #b26a00;
+  --danger: #b3261e;
+  --radius: 4px;
+  --font: ui-sans-serif, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --sidebar-w: 232px;
+}
+:root[data-theme="dark"] {
+  --bg: #12171d; --surface: #1a2129; --ink: #e8edf1; --ink-soft: #9aa6b2;
+  --line: #2c3641; --accent: #6ea0ee; --accent-soft: #1d2b42;
+  --ok: #5fc08a; --warn: #e0a040; --danger: #f08379;
+}
