@@ -1,0 +1,12 @@
+.theme-btn { margin-left: auto; }
+.badge-muted { color: var(--ink-soft); }
+
+/* Dashboard */
+.dash-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 0 1.5rem; align-items: start; }
+.dash-grid .section-title { margin-top: 1rem; }
+.link-more { display: inline-block; margin-top: .5rem; color: var(--accent); }
+
+/* Dark mode: light accent colours need dark text on filled buttons to stay readable */
+:root[data-theme="dark"] { color-scheme: dark; }
+:root[data-theme="dark"] .btn-primary,
+:root[data-theme="dark"] .btn-danger { color: #0b1420; }

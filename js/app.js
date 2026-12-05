@@ -1,23 +1,20 @@
 import { seedIfEmpty } from './seed.js';
 import { registerRoute, startRouter } from './router.js';
-import { emptyState } from './ui/states.js';
 import { showToast } from './ui/toast.js';
-import * as storage from './storage.js';
-import * as activity from './services/activity.js';
 import { renderProducts } from './views/products.js';
 import { renderInventory } from './views/inventory.js';
 import { renderOrders } from './views/orders.js';
+import { renderDashboard } from './views/dashboard.js';
+import { renderActivity } from './views/activity.js';
+import { initTheme } from './ui/theme.js';
+import * as storage from './storage.js';
+import * as activity from './services/activity.js';
 
-// Placeholder until each module's real view replaces it.
-const comingIn = (name, moduleNo) => (outlet) => {
-  outlet.innerHTML = emptyState(`${name} is built in Module ${moduleNo}`, 'Navigation, storage and the activity log are ready.');
-};
-
-registerRoute('/dashboard', 'Dashboard', comingIn('Dashboard', 6));
+registerRoute('/dashboard', 'Dashboard', renderDashboard);
 registerRoute('/products', 'Products', renderProducts);
 registerRoute('/inventory', 'Inventory', renderInventory);
 registerRoute('/orders', 'Orders', renderOrders);
-registerRoute('/activity', 'Activity log', comingIn('Activity log', 6));
+registerRoute('/activity', 'Activity log', renderActivity);
 
 // Mobile menu
 const menuBtn = document.getElementById('menu-btn');
@@ -31,6 +28,7 @@ menuBtn.addEventListener('click', () => setNav(!document.body.classList.contains
 scrim.addEventListener('click', () => setNav(false));
 window.addEventListener('hashchange', () => setNav(false));
 
+initTheme(document.getElementById('theme-btn'));
 if (seedIfEmpty()) showToast('Sample data loaded', 'success');
 
 startRouter({ outletEl: document.getElementById('main'), titleElement: document.getElementById('page-title') });
