@@ -1,6 +1,7 @@
 import { load, save, KEYS } from '../storage.js';
 import { generateId } from '../utils.js';
 
+
 export const ACTIVITY_TYPES = {
   PRODUCT_CREATED: 'product_created',
   PRODUCT_UPDATED: 'product_updated',

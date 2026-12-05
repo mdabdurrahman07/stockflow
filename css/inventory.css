@@ -1,0 +1,14 @@
+.stats { display: flex; flex-wrap: wrap; margin: 0 0 1rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.stats div { flex: 1 1 120px; padding: .75rem 1rem; border-right: 1px solid var(--line); }
+.stats div:last-child { border-right: 0; }
+.stats dt { color: var(--ink-soft); font-size: .85rem; }
+.stats dd { margin: 0; font-size: 1.5rem; font-weight: 700; }
+.banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .7rem 1rem; margin-bottom: 1rem; background: var(--surface); border: 1px solid var(--warn); border-left-width: 4px; border-radius: var(--radius); }
+.section-title { font-size: 1.1rem; margin: 2rem 0 .75rem; }
+fieldset.field { border: 0; padding: 0; }
+fieldset.field legend { font-weight: 600; padding: 0; margin-bottom: .25rem; }
+.field .radio { display: inline-block; font-weight: 400; margin-right: 1.25rem; }
+.field .radio input { width: auto; margin-right: .35rem; }
+.preview { font-weight: 600; margin: 0 0 .5rem; min-height: 1.5rem; }
+.change-pos { color: var(--ok); font-weight: 600; }
+.change-neg { color: var(--danger); font-weight: 600; }

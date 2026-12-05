@@ -1,6 +1,7 @@
 import { load, save, KEYS } from '../storage.js';
 import { generateId } from '../utils.js';
 import { logActivity, ACTIVITY_TYPES } from './activity.js';
+import { recordAdjustment, ADJUSTMENT_TYPES } from './stockHistory.js';
 
 export class ValidationError extends Error {
   constructor(errors) {
@@ -73,6 +74,9 @@ export function createProduct(data) {
   const product = { id: generateId('prd'), ...p, createdAt: new Date().toISOString() };
   save(KEYS.PRODUCTS, [...getProducts(), product]);
   logActivity(ACTIVITY_TYPES.PRODUCT_CREATED, `Created product "${product.name}" (${product.sku}) with ${product.stock} in stock`);
+  if (product.stock > 0) {
+    recordAdjustment({ product, type: ADJUSTMENT_TYPES.INITIAL, reason: 'Initial stock', previousStock: 0, newStock: product.stock });
+  }
   return product;
 }
 
