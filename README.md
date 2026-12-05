@@ -3,17 +3,8 @@
 An internal tool for a fictional e-commerce business: manage products, track stock, process orders and see basic analytics.
 Built with **HTML5, CSS3 and vanilla JavaScript (ES modules)**. Data is saved in the browser with **LocalStorage**. No frameworks, no build step.
 
-- **Live demo:** <ADD YOUR DEPLOYED LINK HERE>
-- **Repository:** <ADD YOUR GITHUB LINK HERE>
-
-## Screenshots
-| Dashboard | Products |
-|---|---|
-| ![Dashboard](screenshots/dashboard.png) | ![Products](screenshots/products.png) |
-| **Inventory** | **Orders** |
-| ![Inventory](screenshots/inventory.png) | ![Orders](screenshots/orders.png) |
-| **Activity log** | **Mobile / dark mode** |
-| ![Activity log](screenshots/activity.png) | ![Mobile](screenshots/mobile-dark.png) |
+- **Live demo:** <https://mdabdurrahman07.github.io/stockflow/>
+- **Repository:** <https://github.com/mdabdurrahman07/stockflow>
 
 ## Features
 - **Dashboard** - total products, total orders, total revenue, low-stock products, recent orders, top sellers (all calculated live).
@@ -28,7 +19,7 @@ Built with **HTML5, CSS3 and vanilla JavaScript (ES modules)**. Data is saved in
 ES modules do not load from `file://`, so serve the folder with any static server:
 
 ```bash
-git clone <your-repo-url>
+git clone <https://github.com/mdabdurrahman07/stockflow/>
 cd stockflow
 python3 -m http.server 8000      # then open http://localhost:8000
 # or use the "Live Server" extension in VS Code
