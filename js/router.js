@@ -2,6 +2,7 @@ import { loadingState, errorState } from './ui/states.js';
 
 const routes = new Map();
 let outlet, titleEl;
+let firstRender = true;
 
 // render(outlet) may be sync or async
 export function registerRoute(path, title, render) {
@@ -25,6 +26,9 @@ async function resolve() {
     console.error(err);
     outlet.innerHTML = errorState(err.message);
   }
+  if (!firstRender) outlet.focus({ preventScroll: true }); // keyboard and screen-reader users land on the new page
+  firstRender = false;
+  window.scrollTo(0, 0);
 }
 
 export function startRouter({ outletEl, titleElement }) {

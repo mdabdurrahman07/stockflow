@@ -10,3 +10,15 @@
 :root[data-theme="dark"] { color-scheme: dark; }
 :root[data-theme="dark"] .btn-primary,
 :root[data-theme="dark"] .btn-danger { color: #0b1420; }
+
+/* Accessibility and import dialog */
+main:focus { outline: none; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+code { font-size: .85em; background: var(--bg); padding: .1rem .3rem; border-radius: var(--radius); }
+#imp-result { margin-top: .75rem; }
+#imp-result ul { margin: .25rem 0 0 1.25rem; padding: 0; }
+/* Off-screen mobile menu must not be reachable with the Tab key */
+@media (max-width: 899px) {
+  .sidebar { visibility: hidden; transition: transform .2s, visibility 0s .2s; }
+  body.nav-open .sidebar { visibility: visible; transition: transform .2s; }
+}

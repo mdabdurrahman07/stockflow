@@ -1,6 +1,8 @@
 import { getActivities, ACTIVITY_TYPES } from '../services/activity.js';
 import { escapeHtml, formatDateTime } from '../utils.js';
 import { emptyState } from '../ui/states.js';
+import { downloadFile, datedName } from '../ui/download.js';
+import { activityCSV } from '../services/csv.js';
 
 const LABELS = {
   product_created: 'Product created', product_updated: 'Product updated', product_deleted: 'Product deleted',
@@ -16,6 +18,7 @@ export function renderActivity(outlet) {
         <option value="">All activity</option>
         ${Object.values(ACTIVITY_TYPES).map((t) => `<option value="${t}"${t === filters.type ? ' selected' : ''}>${LABELS[t]}</option>`).join('')}
       </select>
+      <button class="btn" id="a-export">Export CSV</button>
     </div>
     <div id="a-list"></div>`;
 
@@ -37,5 +40,6 @@ export function renderActivity(outlet) {
   }
 
   outlet.querySelector('#a-type').addEventListener('change', (e) => { filters.type = e.target.value; renderList(); });
+  outlet.querySelector('#a-export').addEventListener('click', () => downloadFile(datedName('activity-log'), activityCSV()));
   renderList();
 }

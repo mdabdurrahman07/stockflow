@@ -67,6 +67,15 @@ function validate(p, { excludeId = null, checkStock = false } = {}) {
   return e;
 }
 
+// Dry run used by CSV import: the same rules as createProduct, but nothing is saved.
+// extraTakenSkus = SKUs already used by earlier rows of the same file.
+export function validateNewProduct(data, extraTakenSkus = []) {
+  const p = normalize(data);
+  const errors = validate(p, { checkStock: true });
+  if (!errors.sku && extraTakenSkus.includes(p.sku)) errors.sku = 'This SKU appears more than once in the file.';
+  return errors;
+}
+
 export function createProduct(data) {
   const p = normalize(data);
   const errors = validate(p, { checkStock: true });

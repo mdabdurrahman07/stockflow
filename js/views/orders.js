@@ -5,6 +5,8 @@ import { emptyState } from '../ui/states.js';
 import { openModal, confirmDialog } from '../ui/modal.js';
 import { field, openFormModal } from '../ui/form.js';
 import { showToast } from '../ui/toast.js';
+import { downloadFile, datedName } from '../ui/download.js';
+import { ordersCSV } from '../services/csv.js';
 
 const filters = { search: '', status: '' }; // survives navigation
 const BADGE = { Pending: 'badge-warn', Processing: 'badge-info', Completed: 'badge-ok', Cancelled: 'badge-danger' };
@@ -18,6 +20,7 @@ export function renderOrders(outlet) {
         <option value="">All statuses</option>
         ${STATUS_LIST.map((s) => `<option${s === filters.status ? ' selected' : ''}>${s}</option>`).join('')}
       </select>
+      <button class="btn" id="o-export">Export CSV</button>
       <button class="btn btn-primary" id="o-new">New order</button>
     </div>
     <div id="o-list"></div>`;
@@ -149,6 +152,7 @@ export function renderOrders(outlet) {
   $('#o-search').addEventListener('input', debounce((e) => { filters.search = e.target.value; renderList(); }, 200));
   $('#o-status').addEventListener('change', (e) => { filters.status = e.target.value; renderList(); });
   $('#o-new').addEventListener('click', openCreate);
+  $('#o-export').addEventListener('click', () => downloadFile(datedName('orders'), ordersCSV()));
   $('#o-list').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-id]');
     if (btn) openDetails(btn.dataset.id);

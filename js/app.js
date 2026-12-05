@@ -27,6 +27,9 @@ function setNav(open) {
 menuBtn.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')));
 scrim.addEventListener('click', () => setNav(false));
 window.addEventListener('hashchange', () => setNav(false));
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && document.body.classList.contains('nav-open')) { setNav(false); menuBtn.focus(); }
+});
 
 initTheme(document.getElementById('theme-btn'));
 if (seedIfEmpty()) showToast('Sample data loaded', 'success');

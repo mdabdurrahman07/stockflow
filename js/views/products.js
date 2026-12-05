@@ -8,6 +8,9 @@ import { confirmDialog } from '../ui/modal.js';
 import { field, openFormModal } from '../ui/form.js';
 import { stockBadge } from '../ui/badges.js';
 import { showToast } from '../ui/toast.js';
+import { downloadFile, datedName } from '../ui/download.js';
+import { productsCSV } from '../services/csv.js';
+import { openImportDialog } from './productImport.js';
 
 const filters = { search: '', category: '', sort: 'name-asc' }; // survives navigation
 
@@ -19,6 +22,8 @@ export function renderProducts(outlet) {
       <select id="p-sort" aria-label="Sort products">
         ${SORT_OPTIONS.map(([v, l]) => `<option value="${v}"${v === filters.sort ? ' selected' : ''}>${l}</option>`).join('')}
       </select>
+      <button class="btn" id="p-import">Import CSV</button>
+      <button class="btn" id="p-export">Export CSV</button>
       <button class="btn btn-primary" id="p-add">Add product</button>
     </div>
     <div id="p-list"></div>`;
@@ -97,6 +102,8 @@ export function renderProducts(outlet) {
   $('#p-category').addEventListener('change', (e) => { filters.category = e.target.value; renderList(); });
   $('#p-sort').addEventListener('change', (e) => { filters.sort = e.target.value; renderList(); });
   $('#p-add').addEventListener('click', () => openForm());
+  $('#p-export').addEventListener('click', () => downloadFile(datedName('products'), productsCSV()));
+  $('#p-import').addEventListener('click', () => openImportDialog(() => { refreshCategories(); renderList(); }));
   $('#p-list').addEventListener('click', (e) => {
     const btn = e.target.closest('[data-action]');
     if (!btn) return;

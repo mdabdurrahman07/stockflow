@@ -1,0 +1,19 @@
+{
+  "name": "stockflow",
+  "version": "1.0.0",
+  "description": "StockFlow – Smart Inventory & Order Management System",
+  "homepage": "https://github.com/mdabdurrahman07/stockflow#readme",
+  "bugs": {
+    "url": "https://github.com/mdabdurrahman07/stockflow/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdabdurrahman07/stockflow.git"
+  },
+  "license": "MIT",
+  "author": "MD Abdur Rahman Nur Jamil",
+  "type": "module",
+  "scripts": {
+     "test": "node tests/run.js"
+  }
+}
