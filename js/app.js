@@ -4,6 +4,7 @@ import { emptyState } from './ui/states.js';
 import { showToast } from './ui/toast.js';
 import * as storage from './storage.js';
 import * as activity from './services/activity.js';
+import { renderProducts } from './views/products.js';
 
 // Placeholder until each module's real view replaces it.
 const comingIn = (name, moduleNo) => (outlet) => {
@@ -11,7 +12,7 @@ const comingIn = (name, moduleNo) => (outlet) => {
 };
 
 registerRoute('/dashboard', 'Dashboard', comingIn('Dashboard', 6));
-registerRoute('/products', 'Products', comingIn('Products', 2));
+registerRoute('/products', 'Products', renderProducts);
 registerRoute('/inventory', 'Inventory', comingIn('Inventory', 3));
 registerRoute('/orders', 'Orders', comingIn('Orders', 4));
 registerRoute('/activity', 'Activity log', comingIn('Activity log', 6));

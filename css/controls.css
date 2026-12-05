@@ -1,0 +1,46 @@
+/* Buttons, forms, tables, badges, modal. Shared by all modules. */
+.btn { font: inherit; padding: .45rem .9rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); cursor: pointer; }
+.btn:hover { background: var(--bg); }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.btn-primary:hover { filter: brightness(1.1); background: var(--accent); }
+.btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn-danger:hover { filter: brightness(1.1); background: var(--danger); }
+.btn-danger-outline { color: var(--danger); border-color: var(--danger); }
+.muted, .hint { color: var(--ink-soft); font-size: .875rem; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1rem; }
+.toolbar input[type="search"] { flex: 1 1 220px; }
+input, select { font: inherit; padding: .5rem .65rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); color: var(--ink); max-width: 100%; }
+input[aria-invalid="true"] { border-color: var(--danger); }
+
+.field { margin-bottom: .9rem; }
+.field label { display: block; font-weight: 600; margin-bottom: .25rem; }
+.field input { width: 100%; }
+.field .hint, .field .error { margin: .25rem 0 0; }
+.error { color: var(--danger); font-size: .875rem; }
+
+.table-wrap { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { padding: .7rem 1rem; text-align: left; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table th { font-size: .85rem; color: var(--ink-soft); font-weight: 600; }
+.num { text-align: right !important; }
+.actions { white-space: nowrap; }
+.actions .btn + .btn { margin-left: .4rem; }
+
+.badge { display: inline-block; padding: .1rem .55rem; border-radius: 999px; font-size: .8rem; font-weight: 600; border: 1px solid currentColor; }
+.badge-ok { color: var(--ok); } .badge-warn { color: var(--warn); } .badge-danger { color: var(--danger); }
+
+dialog.modal { width: min(480px, calc(100vw - 2rem)); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; background: var(--surface); color: var(--ink); }
+dialog.modal::backdrop { background: rgba(0,0,0,.45); }
+.modal-title { font-size: 1.15rem; margin-bottom: 1rem; }
+.modal-message { margin: 0 0 1rem; }
+.modal-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; }
+
+@media (max-width: 700px) {
+  .table thead { display: none; }
+  .table tr { display: block; padding: .5rem 0; border-bottom: 1px solid var(--line); }
+  .table td { display: flex; justify-content: space-between; gap: 1rem; border: 0; padding: .35rem 1rem; text-align: right; }
+  .table td::before { content: attr(data-label); color: var(--ink-soft); font-weight: 600; text-align: left; }
+  .table .actions { justify-content: flex-end; }
+}
