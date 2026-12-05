@@ -13,7 +13,9 @@ export function applyStockChange(productId, delta, { type, reason }) {
   const newStock = product.stock + delta;
   if (newStock < 0) throw new Error(`Not enough stock for "${product.name}": ${product.stock} available.`);
   const updated = { ...product, stock: newStock, updatedAt: new Date().toISOString() };
-  save(KEYS.PRODUCTS, products.map((p) => (p.id === productId ? updated : p)));
+    if (!save(KEYS.PRODUCTS, products.map((p) => (p.id === productId ? updated : p)))) {
+    throw new Error('Could not save: browser storage is full or unavailable.');
+  }
   recordAdjustment({ product: updated, type, reason, previousStock: product.stock, newStock });
   return updated;
 }
