@@ -19,7 +19,7 @@ Built with **HTML5, CSS3 and vanilla JavaScript (ES modules)**. Data is saved in
 ES modules do not load from `file://`, so serve the folder with any static server:
 
 ```bash
-git clone <https://github.com/mdabdurrahman07/stockflow/>
+git clone https://github.com/mdabdurrahman07/stockflow
 cd stockflow
 python3 -m http.server 8000      # then open http://localhost:8000
 # or use the "Live Server" extension in VS Code
